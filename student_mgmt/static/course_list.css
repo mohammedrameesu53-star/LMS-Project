@@ -1,0 +1,103 @@
+/* PAGE TITLE */
+
+.page-title{
+    text-align:center;
+    margin:30px 0;
+    font-size:28px;
+    color:#e2e8f0;
+}
+
+
+/* COURSE GRID */
+
+.course-grid{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+    padding:0 20px 40px;
+}
+
+
+/* COURSE CARD */
+
+.course-card{
+    background:#0f172a;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid #334155;
+    transition:0.3s;
+}
+
+.course-card:hover{
+    transform:translateY(-5px);
+    border-color:#38bdf8;
+}
+
+
+/* IMAGE CONTAINER */
+
+.course-image{
+    height:150px;
+    background:#1e293b;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px;
+}
+
+/* IMAGE */
+
+.course-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+
+/* CONTENT */
+
+.course-content{
+    padding:15px;
+}
+
+.course-content h3{
+    font-size:16px;
+    margin-bottom:6px;
+    color:#e2e8f0;
+}
+
+.course-content p{
+    font-size:13px;
+    color:#cbd5f5;
+}
+
+
+/* PRICE */
+
+.price{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+
+/* PURCHASE BUTTON */
+
+.btn-purchase{
+    margin-top:10px;
+    padding:7px 12px;
+    background:#38bdf8;
+    color:#0f172a;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:13px;
+    transition:0.3s;
+}
+
+.btn-purchase:hover{
+    background:#0ea5e9;
+}

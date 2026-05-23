@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero">
+    <img src="{% static 'images/banner-1.jpg' %}" class="hero-bg">
+
+    <div class="hero-container">
+        <h1>Student Management System</h1>
+        <p>Manage students, academic records and departments in one centralized platform.</p>
+
+        <div class="hero-buttons">
+            {% if user.is_authenticated %}
+                <a href="{% url 'about' %}" class="btn secondary-btn">Learn More</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn primary-btn">Login</a>
+                <a href="{% url 'about' %}" class="btn secondary-btn">Learn More</a>
+            {% endif %}    
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="features">
+
+    <div class="section-header">
+        <h2>Core Features</h2>
+        <p>Powerful tools to manage students and academic operations efficiently.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🎓</div>
+            <h3>Student Records</h3>
+            <p>Maintain complete academic, personal and department information in one place.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Role Based Access</h3>
+            <p>Separate dashboards and permissions for Admin and Student users.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Efficient Management</h3>
+            <p>Perform CRUD operations smoothly with a clean and structured interface.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- CTA SECTION -->
+
+<section class="cta">
+
+    <div class="cta-container">
+        <h2>Start Managing Students Smarter</h2>
+        <p>Secure, scalable and efficient student data management system.</p>
+
+        <a href="{% url 'login' %}" class="cta-btn">Get Started</a>
+    </div>
+
+</section>
+{% endblock %}

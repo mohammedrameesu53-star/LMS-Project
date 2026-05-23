@@ -1,0 +1,142 @@
+/* ==============================
+   GLOBAL BACKGROUND
+============================== */
+
+body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+}
+
+
+/* ==============================
+   PROFILE CARD
+============================== */
+
+.profile-card {
+    max-width: 520px;
+    margin: 80px auto;
+    padding: 40px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+    text-align: center;
+    color: #ffffff;
+    transition: 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-6px);
+}
+
+
+/* ==============================
+   PROFILE IMAGE
+============================== */
+
+.profile-image img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 4px solid transparent;
+    background: linear-gradient(#0f172a, #0f172a) padding-box,
+                linear-gradient(135deg, #3b82f6, #06b6d4) border-box;
+
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+}
+
+.profile-image img:hover {
+    transform: scale(1.05);
+}
+
+
+/* ==============================
+   TEXT STYLING
+============================== */
+
+.profile-card h2 {
+    margin: 10px 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.profile-card p {
+    margin: 6px 0;
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+.profile-card hr {
+    margin: 25px 0;
+    border: none;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ==============================
+   FORM STYLING
+============================== */
+
+.profile-card form {
+    text-align: left;
+}
+
+.profile-card form p {
+    margin-bottom: 15px;
+}
+
+.profile-card input,
+.profile-card select,
+.profile-card textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.profile-card input:focus,
+.profile-card select:focus,
+.profile-card textarea:focus {
+    border: 1px solid #3b82f6;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ==============================
+   PREMIUM BUTTON
+============================== */
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    border: none;
+    border-radius: 10px;
+
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.5);
+}

@@ -1,0 +1,119 @@
+{% extends "base_admin.html" %}
+{% block content %}
+
+<div class="dashboard-header">
+    <h1>Dashboard Overview</h1>
+    <p>Welcome back, Admin 👋</p>
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <div class="stat-icon">🎓</div>
+        <div class="stat-info">
+            <h2>{{ total_students }}</h2>
+            <p>Total Students</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-info">
+            <h2>{{ total_courses }}</h2>
+            <p>Total Courses</p>
+        </div>
+    </div>
+
+</div>
+
+
+<div style="display:flex; gap:30px; height:350px;">
+    
+    <div style="flex:1;">
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <div style="flex:1;">
+        <canvas id="barChart"></canvas>
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const studentCount = {{ total_students|default:0 }};
+    const courseCount = {{ total_courses|default:0 }};
+
+    // -------- PIE CHART --------
+    const pieCanvas = document.getElementById('pieChart');
+    if (pieCanvas) {
+
+        new Chart(pieCanvas.getContext('2d'), {
+            type: 'pie',
+            data: {
+                labels: ['Students', 'Courses'],
+                datasets: [{
+                    data: [studentCount, courseCount],
+                    backgroundColor: ['#00E5FF', '#4CAF50']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#ffffff'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // -------- BAR CHART --------
+    const barCanvas = document.getElementById('barChart');
+    if (barCanvas) {
+
+        new Chart(barCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Students', 'Courses'],
+                datasets: [{
+                    data: [studentCount, courseCount],
+                    backgroundColor: ['#00E5FF', '#4CAF50'],
+                    borderRadius: 10,
+                    barThickness: 60
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#ffffff' },
+                        grid: { display: false }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#ffffff' },
+                        grid: { color: '#333333' }
+                    }
+                }
+            }
+        });
+    }
+
+});
+</script>
+{% endblock %}

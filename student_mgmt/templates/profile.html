@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="profile-card">
+
+    <div class="profile-image">
+        {% if user.profile.image %}
+            <img src="{{ user.profile.image.url }}">
+        {% else %}
+            <img src="{% static 'images/profile logo.jpg' %}">
+        {% endif %}
+    </div>
+
+    <h2>{{ user.username }}</h2>
+    <p>{{ user.email }}</p>
+    <p>Role: {{ user.profile.role }}</p>
+
+    <hr>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ u_form.as_p }}
+        {{ p_form.as_p }}
+
+        <button type="submit" class="btn">Update Profile</button>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base_admin.html" %}
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Course Management</h1>
+        <p>Manage all available courses</p>
+    </div>
+
+    <a href="{% url 'add_course' %}" class="add-btn">+ Add Course</a>
+</div>
+
+<div class="table-container">
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.title }}</td>
+                <td>₹ {{ course.price }}</td>
+                <td class="actions">
+                    <a href="{% url 'edit_course' course.id %}" class="btn edit">Edit</a>
+                    <a href="{% url 'delete_course' course.id %}" class="btn delete">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="no-data">No courses available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR GLASS EFFECT ===== */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.08);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 30px 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    color: white;
+}
+
+/* Logo */
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo h2 {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Navigation */
+.sidebar nav a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+/* Hover Effect */
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(5px);
+}
+
+/* Active effect (optional if you want later) */
+/*
+.sidebar nav a.active {
+    background: rgba(255, 255, 255, 0.25);
+}
+*/
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    margin-left: 250px;
+    padding: 40px;
+    flex: 1;
+    color: white;
+}

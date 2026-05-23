@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{% static 'admin_panel/admin.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_panel/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_panel/student.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_panel/course.css' %}">    
+    <link rel="stylesheet" href="{% static 'admin_panel/course_form.css' %}">    
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <h2>LMS Admin</h2>
+    </div>
+
+    <nav>
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'student_management' %}">Students</a>
+        <a href="{% url 'course_management' %}">Courses</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+</div>
+
+<div class="main-content">
+    {% block content %}{% endblock %}
+</div>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

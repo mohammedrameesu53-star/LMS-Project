@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="page-title">Our Courses</h2>
+
+<div class="course-grid">
+
+    {% for course in courses %}
+
+    <div class="course-card">
+
+        <div class="course-image">
+            {% if course.image %}
+            <img src="{{ course.image.url }}" alt="{{ course.title }}">
+            {% endif %}
+        </div>
+
+        <div class="course-content">
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.description|truncatewords:18 }}</p>
+
+            <span class="price">₹{{ course.price }}</span>
+
+            <form method="POST" action="{% url 'purchase_course' course.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-purchase">
+                    Purchase
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    {% empty %}
+    <p class="no-course">No courses available.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
